@@ -220,7 +220,7 @@ func NewAsyncActionWithOptions[T, I, R any](store *Store[T], name string, work f
 // NewScope returns an open Scope. Close cancels Context, stops observations, then runs deferred drains in reverse registration order: register stores first, persistence second and actions last so work finishes before persistence drains and stores close.
 func NewScope() *Scope { return core.NewScope() }
 
-// InvalidateTarget requests a redraw from any InvalidationTarget whenever source publishes. Nil and typed-nil targets are ignored. It accepts read-only and derived sources without depending on a UI toolkit. The caller owns the target lifecycle: unlike Invalidate it does not watch for a window closing, so call the returned stop function when the target is no longer valid.
+// InvalidateTarget requests a redraw from any InvalidationTarget whenever source publishes. Nil and typed-nil targets are ignored. It accepts read-only and derived sources without depending on a UI toolkit. The caller owns the target lifecycle: unlike nativeui.Invalidate it does not watch for a window closing, so call the returned stop function when the target is no longer valid.
 func InvalidateTarget[T any](source Observable[T], target InvalidationTarget) func() {
 	return core.InvalidateTarget(source, target)
 }

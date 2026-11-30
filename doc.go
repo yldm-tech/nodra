@@ -26,5 +26,5 @@
 //
 // # MyGo
 //
-// MyGo redraws use Invalidate, InvalidateTarget, InvalidateSelector, InvalidateSelectorWith, InvalidateProjection and InvalidateProjectionWith. Programs that never use a MyGo window can build with the nodra_nomygo tag, which leaves out the helpers that take a *mygo.Window so MyGo is not linked; InvalidateTarget stays available.
+// InvalidateTarget redraws any InvalidationTarget when a source publishes. The helpers that redraw a *mygo.Window, Invalidate, InvalidateSelector, InvalidateSelectorWith, InvalidateProjection and InvalidateProjectionWith, are in the nativeui package, so this package does not import MyGo.
 package nodra

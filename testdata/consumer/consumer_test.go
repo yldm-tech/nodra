@@ -382,6 +382,10 @@ func TestNativeUIUndoFromAnotherModule(t *testing.T) {
 		t.Fatalf("after Undo the count is %d", got)
 	}
 	nativeui.InvalidateHistory(history, nil)()
+	// The *mygo.Window redraw helpers are in nativeui, so importing only the root package does not link MyGo.
+	nativeui.Invalidate[appState](store, nil)()
+	nativeui.InvalidateSelector(store, nil, func(s appState) int { return s.Count })()
+	nativeui.InvalidateProjectionWith(store.ReadOnly(), nil, func(s appState) int { return s.Count }, nodra.SelectorOptions[int]{})()
 }
 
 func TestAtomicPanicBoundaries(t *testing.T) {

@@ -1,4 +1,4 @@
-// Package nativeui connects Nodra to MyGo's native UI beyond redrawing: the Edit menu's Undo and Redo, and their shortcuts, act on a History. It is separate from the core so that apps without native UI, such as those whose windows show web pages through the bridge, do not link MyGo's ui package.
+// Package nativeui connects Nodra to MyGo's native UI: Invalidate and its variants redraw a *mygo.Window when state changes, and UndoShortcuts makes the Edit menu's Undo and Redo, and their shortcuts, act on a History. It is separate from the core so that programs that import only the root package do not link MyGo, and apps without native UI, such as those whose windows show web pages through the bridge, do not link MyGo's ui package.
 package nativeui
 
 import (
@@ -36,7 +36,7 @@ func InvalidateHistory[T any](history *nodra.History[T], window *mygo.Window) (s
 	if history == nil {
 		return func() {}
 	}
-	return nodra.InvalidateSelector(history.Status(), window, func(s nodra.HistoryState) [2]bool {
+	return InvalidateSelector(history.Status(), window, func(s nodra.HistoryState) [2]bool {
 		return [2]bool{s.CanUndo, s.CanRedo}
 	})
 }

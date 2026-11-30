@@ -19,7 +19,7 @@ Nodra 是面向 Go 桌面应用的并发安全响应式状态库，为 [MyGo](ht
 go get github.com/yldm-tech/nodra@latest
 ```
 
-核心包是 `github.com/yldm-tech/nodra`。可选的本地检查器是 `github.com/yldm-tech/nodra/devtools`，可选的网页桥接是 `github.com/yldm-tech/nodra/bridge`，原生 UI 的 Edit 菜单集成是 `github.com/yldm-tech/nodra/nativeui`。
+核心包是 `github.com/yldm-tech/nodra`。可选的本地检查器是 `github.com/yldm-tech/nodra/devtools`，可选的网页桥接是 `github.com/yldm-tech/nodra/bridge`，原生 UI 集成（重绘 MyGo 窗口、接入 Edit 菜单）是 `github.com/yldm-tech/nodra/nativeui`。
 
 ## 快速开始
 
@@ -65,7 +65,7 @@ func main() {
 mygo.App.WhenReady(func() {
 	window := mygo.NewWindow(mygo.WindowOptions{Title: "Counter", Content: ui.View(view)})
 	// Redraws stop when the window closes. Keep the returned stop only to end them sooner: a defer here would end them as soon as WhenReady returns.
-	nodra.InvalidateSelector(store, window, func(s State) int {
+	nativeui.InvalidateSelector(store, window, func(s State) int {
 		return s.Count
 	})
 })
@@ -85,7 +85,7 @@ func (app *App) view(c *ui.Context) {
 
 可选的 `nativeui` 子包让窗口的撤销和重做作用于 `History`：快捷键，以及 MyGo 0.9.0 起 macOS 上 Edit 菜单里的对应项，只在历史可以撤销或重做时启用。聚焦的文本框保留自己的撤销。它独立于核心包，没有原生 UI 的应用不会因此链接 MyGo 的 `ui` 包。
 
-只共享 Store、从不打开窗口的服务和命令行工具可以用 `-tags nodra_nomygo` 构建。它去掉接收 `*mygo.Window` 的辅助函数（`InvalidateTarget` 保留），因此不会链接 MyGo，`CGO_ENABLED=0` 的 Linux 构建就是静态可执行文件。这个标签作用于整个构建：`nativeui` 以及任何调用这些辅助函数的库在该标签下无法编译，`bridge` 会重新链接 MyGo。详见 [`docs/support.md`](docs/support.md)。
+接收 `*mygo.Window` 的重绘辅助函数（`Invalidate`、`InvalidateSelector`、`InvalidateSelectorWith`、`InvalidateProjection` 和 `InvalidateProjectionWith`）在 `nativeui` 包里，根包不导入 MyGo。只共享 Store、从不打开窗口的服务和命令行工具只导入根包和 `devtools`，不会链接 MyGo，`CGO_ENABLED=0` 的 Linux 构建就是静态可执行文件；`bridge` 和 `nativeui` 会链接 MyGo。详见 [`docs/support.md`](docs/support.md)。
 
 ## 网页
 

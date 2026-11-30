@@ -7,7 +7,7 @@ export type Copy = (typeof T)[Lang];
 export const MYGO_SNIPPET = `mygo.App.WhenReady(func() {
 \twindow := mygo.NewWindow(options)
 \t// redraws until the window closes
-\tnodra.InvalidateSelector(store, window,
+\tnativeui.InvalidateSelector(store, window,
 \t\tfunc(s State) int { return s.Count },
 \t)
 })`;

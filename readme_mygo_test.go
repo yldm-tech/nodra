@@ -1,5 +1,3 @@
-//go:build !nodra_nomygo
-
 package nodra_test
 
 import (
@@ -9,6 +7,7 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 	"github.com/yldm-tech/nodra"
+	"github.com/yldm-tech/nodra/nativeui"
 )
 
 type readmeMyGoState struct{ Count int }
@@ -20,7 +19,7 @@ func readmeMyGo(store *nodra.Store[readmeMyGoState], view func(*ui.Context)) {
 	mygo.App.WhenReady(func() {
 		window := mygo.NewWindow(mygo.WindowOptions{Title: "Counter", Content: ui.View(view)})
 		// Redraws stop when the window closes. Keep the returned stop only to end them sooner: a defer here would end them as soon as WhenReady returns.
-		nodra.InvalidateSelector(store, window, func(s State) int {
+		nativeui.InvalidateSelector(store, window, func(s State) int {
 			return s.Count
 		})
 	})
@@ -48,7 +47,7 @@ func TestREADMEMyGoSnippet(t *testing.T) {
 	wantBlock := "```go\n" + strings.Join(want, "\n")
 	var got string
 	for _, block := range fencedBlocks(readText(t, "README.md")) {
-		if strings.Contains(block, "nodra.InvalidateSelector(") {
+		if strings.Contains(block, "nativeui.InvalidateSelector(") {
 			got = block
 		}
 	}

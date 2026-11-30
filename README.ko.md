@@ -19,7 +19,7 @@ Nodra는 Go 데스크톱 애플리케이션을 위한 동시성 안전 반응형
 go get github.com/yldm-tech/nodra@latest
 ```
 
-핵심 패키지는 `github.com/yldm-tech/nodra`입니다. 선택적 로컬 인스펙터는 `github.com/yldm-tech/nodra/devtools`, 웹 페이지용 선택적 브리지는 `github.com/yldm-tech/nodra/bridge`, 네이티브 UI용 Edit 메뉴 통합은 `github.com/yldm-tech/nodra/nativeui`입니다.
+핵심 패키지는 `github.com/yldm-tech/nodra`입니다. 선택적 로컬 인스펙터는 `github.com/yldm-tech/nodra/devtools`, 웹 페이지용 선택적 브리지는 `github.com/yldm-tech/nodra/bridge`, MyGo 창 다시 그리기와 Edit 메뉴를 연결하는 네이티브 UI 통합은 `github.com/yldm-tech/nodra/nativeui`입니다.
 
 ## 빠른 시작
 
@@ -65,7 +65,7 @@ func main() {
 mygo.App.WhenReady(func() {
 	window := mygo.NewWindow(mygo.WindowOptions{Title: "Counter", Content: ui.View(view)})
 	// Redraws stop when the window closes. Keep the returned stop only to end them sooner: a defer here would end them as soon as WhenReady returns.
-	nodra.InvalidateSelector(store, window, func(s State) int {
+	nativeui.InvalidateSelector(store, window, func(s State) int {
 		return s.Count
 	})
 })
@@ -85,7 +85,7 @@ func (app *App) view(c *ui.Context) {
 
 선택적 `nativeui` 하위 패키지는 창의 실행 취소와 다시 실행을 `History`에 연결합니다. 단축키와, MyGo 0.9.0부터 macOS에서는 Edit 메뉴 항목도 포함되며, 기록이 실행할 수 있을 때만 활성화됩니다. 포커스된 텍스트 입력은 자체 실행 취소를 유지합니다. 코어와 분리되어 있어 네이티브 UI가 없는 앱은 MyGo의 `ui` 패키지를 링크하지 않습니다.
 
-Store를 공유하지만 창을 열지 않는 서비스와 CLI는 `-tags nodra_nomygo`로 빌드할 수 있습니다. `*mygo.Window`를 받는 헬퍼가 빠지고(`InvalidateTarget`은 남습니다) MyGo가 링크되지 않으므로, `CGO_ENABLED=0` Linux 빌드는 정적 실행 파일이 됩니다. 이 태그는 빌드 전체에 적용됩니다. `nativeui`나 이 헬퍼를 호출하는 라이브러리는 이 태그로 컴파일되지 않으며, `bridge`는 MyGo를 다시 링크합니다. 자세한 내용은 [`docs/support.md`](docs/support.md)를 참고하세요.
+`*mygo.Window`를 받는 다시 그리기 헬퍼(`Invalidate`, `InvalidateSelector`, `InvalidateSelectorWith`, `InvalidateProjection`, `InvalidateProjectionWith`)는 `nativeui`에 있으므로 루트 패키지는 MyGo를 가져오지 않습니다. Store를 공유하지만 창을 열지 않는 서비스와 CLI는 루트 패키지와 `devtools`만 가져오면 MyGo를 링크하지 않고, `CGO_ENABLED=0` Linux 빌드는 정적 실행 파일이 됩니다. `bridge`와 `nativeui`는 MyGo를 링크합니다. 자세한 내용은 [`docs/support.md`](docs/support.md)를 참고하세요.
 
 ## 웹 페이지
 
