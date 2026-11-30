@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/yldm-tech/nodra/compare/v1.6.0...v1.7.0) (2026-11-30)
+
+
+### Features
+
+* **nativeui:** move the *mygo.Window redraw helpers out of the root package ([#140](https://github.com/yldm-tech/nodra/issues/140)) ([4f046bc](https://github.com/yldm-tech/nodra/commit/4f046bcfd883e4b1482877ae458b3fefd9a77a06))
+
 ## [1.6.0](https://github.com/yldm-tech/nodra/compare/v1.5.0...v1.6.0) (2026-11-14)
 
 
