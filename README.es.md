@@ -19,7 +19,7 @@ Nodra es una biblioteca de estado reactivo y segura frente a concurrencia para a
 go get github.com/yldm-tech/nodra@latest
 ```
 
-El paquete principal es `github.com/yldm-tech/nodra`. El inspector opcional es `github.com/yldm-tech/nodra/devtools`, el puente opcional hacia páginas web es `github.com/yldm-tech/nodra/bridge` y la integración con el menú Edit para la UI nativa es `github.com/yldm-tech/nodra/nativeui`.
+El paquete principal es `github.com/yldm-tech/nodra`. El inspector opcional es `github.com/yldm-tech/nodra/devtools`, el puente opcional hacia páginas web es `github.com/yldm-tech/nodra/bridge` y la integración con la UI nativa, que redibuja ventanas de MyGo y conecta el menú Edit, es `github.com/yldm-tech/nodra/nativeui`.
 
 ## Inicio rápido
 
@@ -65,7 +65,7 @@ func main() {
 mygo.App.WhenReady(func() {
 	window := mygo.NewWindow(mygo.WindowOptions{Title: "Counter", Content: ui.View(view)})
 	// Redraws stop when the window closes. Keep the returned stop only to end them sooner: a defer here would end them as soon as WhenReady returns.
-	nodra.InvalidateSelector(store, window, func(s State) int {
+	nativeui.InvalidateSelector(store, window, func(s State) int {
 		return s.Count
 	})
 })
@@ -85,7 +85,7 @@ func (app *App) view(c *ui.Context) {
 
 El subpaquete opcional `nativeui` hace que Deshacer y Rehacer de la ventana actúen sobre un `History`: los atajos y, con MyGo 0.9.0 en macOS, los elementos del menú Edit, que solo se habilitan cuando el historial puede actuar. Un campo de texto con el foco conserva su propio deshacer. Está separado del núcleo para que las apps sin UI nativa no enlacen el paquete `ui` de MyGo.
 
-Los servicios y CLI que comparten Stores pero nunca abren una ventana pueden compilarse con `-tags nodra_nomygo`. La etiqueta omite las funciones auxiliares que reciben un `*mygo.Window` (`InvalidateTarget` se mantiene), así que MyGo no se enlaza y una compilación de Linux con `CGO_ENABLED=0` produce un ejecutable estático. La etiqueta se aplica a toda la compilación: `nativeui`, o cualquier biblioteca que llame a esas funciones, no compila con ella, y `bridge` vuelve a enlazar MyGo. Consulta [`docs/support.md`](docs/support.md).
+Las funciones auxiliares de redibujado que reciben un `*mygo.Window` (`Invalidate`, `InvalidateSelector`, `InvalidateSelectorWith`, `InvalidateProjection` e `InvalidateProjectionWith`) están en `nativeui`, así que el paquete raíz no importa MyGo. Los servicios y CLI que comparten Stores pero nunca abren una ventana importan solo el paquete raíz y `devtools`, no enlazan MyGo y su compilación de Linux con `CGO_ENABLED=0` produce un ejecutable estático; `bridge` y `nativeui` enlazan MyGo. Consulta [`docs/support.md`](docs/support.md).
 
 ## Páginas web
 

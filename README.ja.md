@@ -19,7 +19,7 @@ Nodra は Go デスクトップアプリ向けの並行安全なリアクティ�
 go get github.com/yldm-tech/nodra@latest
 ```
 
-コアパッケージは `github.com/yldm-tech/nodra` です。任意のローカルインスペクターは `github.com/yldm-tech/nodra/devtools`、任意の Web ページ用ブリッジは `github.com/yldm-tech/nodra/bridge`、ネイティブ UI 用の Edit メニュー連携は `github.com/yldm-tech/nodra/nativeui` です。
+コアパッケージは `github.com/yldm-tech/nodra` です。任意のローカルインスペクターは `github.com/yldm-tech/nodra/devtools`、任意の Web ページ用ブリッジは `github.com/yldm-tech/nodra/bridge`、MyGo ウィンドウの再描画と Edit メニューをつなぐネイティブ UI 連携は `github.com/yldm-tech/nodra/nativeui` です。
 
 ## クイックスタート
 
@@ -65,7 +65,7 @@ func main() {
 mygo.App.WhenReady(func() {
 	window := mygo.NewWindow(mygo.WindowOptions{Title: "Counter", Content: ui.View(view)})
 	// Redraws stop when the window closes. Keep the returned stop only to end them sooner: a defer here would end them as soon as WhenReady returns.
-	nodra.InvalidateSelector(store, window, func(s State) int {
+	nativeui.InvalidateSelector(store, window, func(s State) int {
 		return s.Count
 	})
 })
@@ -85,7 +85,7 @@ func (app *App) view(c *ui.Context) {
 
 オプションの `nativeui` サブパッケージは、ウィンドウの取り消しとやり直しを `History` に結び付けます。ショートカットと、MyGo 0.9.0 以降の macOS では Edit メニューの項目も対象で、履歴が操作できるときだけ有効になります。フォーカス中のテキスト入力は独自の取り消しを保ちます。コアから分かれているため、ネイティブ UI を使わないアプリは MyGo の `ui` パッケージをリンクしません。
 
-Store を共有するだけでウィンドウを開かないサービスや CLI は `-tags nodra_nomygo` でビルドできます。`*mygo.Window` を受け取るヘルパーが除かれ（`InvalidateTarget` は残ります）、MyGo がリンクされないため、`CGO_ENABLED=0` の Linux ビルドは静的実行ファイルになります。このタグはビルド全体に効きます。`nativeui` や、これらのヘルパーを呼ぶライブラリはこのタグではコンパイルできず、`bridge` を使うと MyGo が再びリンクされます。詳しくは [`docs/support.md`](docs/support.md) を参照してください。
+`*mygo.Window` を受け取る再描画ヘルパー（`Invalidate`、`InvalidateSelector`、`InvalidateSelectorWith`、`InvalidateProjection`、`InvalidateProjectionWith`）は `nativeui` にあり、ルートパッケージは MyGo をインポートしません。Store を共有するだけでウィンドウを開かないサービスや CLI はルートパッケージと `devtools` だけをインポートすれば MyGo をリンクせず、`CGO_ENABLED=0` の Linux ビルドは静的実行ファイルになります。`bridge` と `nativeui` は MyGo をリンクします。詳しくは [`docs/support.md`](docs/support.md) を参照してください。
 
 ## Web ページ
 

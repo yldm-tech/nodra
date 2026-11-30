@@ -13,6 +13,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/yldm-tech/nodra"
 	"github.com/yldm-tech/nodra/bridge"
+	"github.com/yldm-tech/nodra/nativeui"
 )
 
 //go:embed page
@@ -51,7 +52,7 @@ func main() {
 
 	mygo.App.WhenReady(func() {
 		native := mygo.NewWindow(mygo.WindowOptions{Title: "Native UI", Width: 360, Height: 260, Content: ui.View(func(c *ui.Context) { view(c, store) })})
-		nodra.InvalidateSelector(store, native, func(s appState) int { return s.Count })
+		nativeui.InvalidateSelector(store, native, func(s appState) int { return s.Count })
 		mygo.NewWindow(mygo.WindowOptions{Title: "Web page", URL: "/", Width: 360, Height: 260})
 	})
 	if err := mygo.App.Run(); err != nil {

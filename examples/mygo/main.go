@@ -30,7 +30,7 @@ func main() {
 	mygo.App.WhenReady(func() {
 		window := mygo.NewWindow(mygo.WindowOptions{Title: "Nodra + MyGo", Width: 420, Height: 360, Content: ui.View(app.view)})
 		// Preferences can change without rebuilding the counter. Button actions read the current preference inside Update.
-		nodra.InvalidateSelector(store, window, func(s appState) int { return s.Count })
+		nativeui.InvalidateSelector(store, window, func(s appState) int { return s.Count })
 		// Undo and Redo of the Edit menu follow the history as it starts and stops being able to act.
 		nativeui.InvalidateHistory(history, window)
 	})
@@ -78,7 +78,7 @@ func (app *counter) openPreferences() {
 		return
 	}
 	app.options = mygo.NewWindow(mygo.WindowOptions{Title: "Counter preferences", Width: 420, Height: 200, Content: ui.View(app.preferencesView)})
-	nodra.InvalidateSelector(app.store, app.options, func(s appState) bool { return s.DoubleStep })
+	nativeui.InvalidateSelector(app.store, app.options, func(s appState) bool { return s.DoubleStep })
 }
 
 func (app *counter) preferencesView(c *ui.Context) {

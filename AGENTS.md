@@ -8,7 +8,7 @@ Nodra is a concurrency-safe reactive state store for Go desktop applications. Th
 - `internal/core/`: the implementation of every Store, history, persistence, async and scope type.
 - `devtools/`: the optional inspector; the core never imports it.
 - `bridge/`: the optional bridge to the web pages of a MyGo app, with its dependency-free JavaScript client in `bridge/client` (tested with `node --test bridge/client/nodra.test.mjs`); the core never imports it.
-- `nativeui/`: the optional Edit menu integration for MyGo native UI, which imports MyGo's `ui` package; the core never imports it, so apps without native UI do not link `ui`.
+- `nativeui/`: the optional MyGo native UI integration: the `*mygo.Window` redraw helpers (`Invalidate`, `InvalidateSelector`, `InvalidateSelectorWith`, `InvalidateProjection`, `InvalidateProjectionWith`) and the Edit menu integration, which imports MyGo's `ui` package. The core never imports it, so the root package does not link MyGo and apps without native UI do not link `ui`; `deps_test.go` checks that the root package and `devtools` have no MyGo dependency.
 - `examples/`, `example_test.go`, `public_api_test.go`: runnable examples and the external-package tests that define the v1 contract.
 - `docs/`: `public-api.md`, `architecture.md`, `compatibility.md`, `support.md` and the release evidence. They are release inputs: changing them needs a compatibility review. A contract change reaches the changelog only through a pull request title of a listed type (`feat`, `fix`, `perf` or `deps`, with `!` when breaking); `docs` is hidden, so a docs-only clarification is not listed (see Releases and `docs/compatibility.md`).
 - `site/`: the website (TanStack Start, TanStack Router, Tailwind CSS v4, React 19 on Cloudflare Workers).

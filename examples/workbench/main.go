@@ -17,6 +17,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/yldm-tech/nodra"
 	"github.com/yldm-tech/nodra/devtools"
+	"github.com/yldm-tech/nodra/nativeui"
 )
 
 type settings struct {
@@ -307,10 +308,10 @@ func main() {
 	}
 	mygo.App.WhenReady(func() {
 		window := mygo.NewWindow(mygo.WindowOptions{Title: "Nodra workspace search", Width: 960, Height: 640, Content: ui.View(app.view)})
-		_ = app.scope.Observe(nodra.Invalidate(app.settings.ReadOnly(), window))
-		_ = app.scope.Observe(nodra.InvalidateProjection(app.results.ReadOnly(), window, func(s searchResult) searchResult { s.Files = slices.Clone(s.Files); return s }))
-		_ = app.scope.Observe(nodra.Invalidate(app.search.Status(), window))
-		_ = app.scope.Observe(nodra.Invalidate(app.save.Status(), window))
+		_ = app.scope.Observe(nativeui.Invalidate(app.settings.ReadOnly(), window))
+		_ = app.scope.Observe(nativeui.InvalidateProjection(app.results.ReadOnly(), window, func(s searchResult) searchResult { s.Files = slices.Clone(s.Files); return s }))
+		_ = app.scope.Observe(nativeui.Invalidate(app.search.Status(), window))
+		_ = app.scope.Observe(nativeui.Invalidate(app.save.Status(), window))
 	})
 	if err := mygo.App.Run(); err != nil {
 		log.Print(err)

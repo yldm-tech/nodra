@@ -1,0 +1,10 @@
+- Invalidate: changed from func(Observable[T], *github.com/egoist/mygo.Window) func() to func(Observable[T], InvalidationWindow) func()
+- Invalidate: removed
+- InvalidateProjection: changed from func(Reader[T], *github.com/egoist/mygo.Window, func(T) V) func() to func(Reader[T], InvalidationWindow, func(T) V) func()
+- InvalidateProjection: removed
+- InvalidateProjectionWith: changed from func(Reader[T], *github.com/egoist/mygo.Window, func(T) V, SelectorOptions[V]) func() to func(Reader[T], InvalidationWindow, func(T) V, SelectorOptions[V]) func()
+- InvalidateProjectionWith: removed
+- InvalidateSelector: changed from func(Observable[T], *github.com/egoist/mygo.Window, func(T) V) func() to func(Observable[T], InvalidationWindow, func(T) V) func()
+- InvalidateSelector: removed
+- InvalidateSelectorWith: changed from func(Observable[T], *github.com/egoist/mygo.Window, func(T) V, SelectorOptions[V]) func() to func(Observable[T], InvalidationWindow, func(T) V, SelectorOptions[V]) func()
+- InvalidateSelectorWith: removed

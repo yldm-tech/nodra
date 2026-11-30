@@ -50,14 +50,14 @@ func validInvalidationTarget(target InvalidationTarget) bool {
 	}
 }
 
-// invalidationWindow is the native lifecycle boundary; state subscriptions need no running UI event loop.
-type invalidationWindow interface {
+// InvalidationWindow is the native window lifecycle that Invalidate and its variants need: MyGo's *mygo.Window satisfies it. State subscriptions need no running UI event loop. Invalidate must be safe to call from a Store subscriber goroutine.
+type InvalidationWindow interface {
 	Invalidate()
 	IsDestroyed() bool
 	OnClosed(func()) func()
 }
 
-func bindInvalidation(window invalidationWindow, subscribe func(redraw func()) func()) func() {
+func bindInvalidation(window InvalidationWindow, subscribe func(redraw func()) func()) func() {
 	if window.IsDestroyed() {
 		return func() {}
 	}

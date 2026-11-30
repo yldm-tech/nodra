@@ -45,7 +45,7 @@ Use `Derive`, `DeriveProjection`, `Combine`, `Select`, `SubscribeSelector(With)`
 
 ## MyGo invalidation
 
-`Invalidate`, `InvalidateSelector(With)`, and `InvalidateProjection(With)` request a frame of a MyGo window when a source publishes, when a selected value changes, or when an owned projection changes. The subscription stops when the window closes; the returned stop function is idempotent and does not wait for callbacks already running. Nil inputs and destroyed windows subscribe to nothing. `InvalidateTarget` binds the same redraw to any `InvalidationTarget`; the caller owns the target lifecycle and calls the returned stop function.
+`nativeui.Invalidate`, `nativeui.InvalidateSelector(With)`, and `nativeui.InvalidateProjection(With)` request a frame of a MyGo window when a source publishes, when a selected value changes, or when an owned projection changes. The subscription stops when the window closes; the returned stop function is idempotent and does not wait for callbacks already running. Nil inputs and destroyed windows subscribe to nothing. `InvalidateTarget` binds the same redraw to any `InvalidationTarget`; the caller owns the target lifecycle and calls the returned stop function. The helpers that take a `*mygo.Window` are in the `nativeui` package so the root package does not import MyGo; before v1.7.0 they were root functions with the same names and signatures.
 
 ## Compatibility rule
 

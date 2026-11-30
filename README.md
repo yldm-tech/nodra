@@ -19,7 +19,7 @@ Nodra is a concurrency-safe reactive state store for Go desktop applications. It
 go get github.com/yldm-tech/nodra@latest
 ```
 
-The core package is `github.com/yldm-tech/nodra`. The optional inspector is `github.com/yldm-tech/nodra/devtools`, the optional bridge to web pages is `github.com/yldm-tech/nodra/bridge`, and the Edit menu integration for native UI is `github.com/yldm-tech/nodra/nativeui`.
+The core package is `github.com/yldm-tech/nodra`. The optional inspector is `github.com/yldm-tech/nodra/devtools`, the optional bridge to web pages is `github.com/yldm-tech/nodra/bridge`, and the native UI integration, which redraws MyGo windows and connects the Edit menu, is `github.com/yldm-tech/nodra/nativeui`.
 
 ## Quick start
 
@@ -65,7 +65,7 @@ func main() {
 mygo.App.WhenReady(func() {
 	window := mygo.NewWindow(mygo.WindowOptions{Title: "Counter", Content: ui.View(view)})
 	// Redraws stop when the window closes. Keep the returned stop only to end them sooner: a defer here would end them as soon as WhenReady returns.
-	nodra.InvalidateSelector(store, window, func(s State) int {
+	nativeui.InvalidateSelector(store, window, func(s State) int {
 		return s.Count
 	})
 })
@@ -85,7 +85,7 @@ func (app *App) view(c *ui.Context) {
 
 The optional `nativeui` subpackage makes the window's Undo and Redo act on a `History`: the keys, and with MyGo 0.9.0 on macOS the Edit menu items, which are enabled only while history can act. A focused text input keeps its own undo. It is separate from the core so apps without native UI do not link MyGo's `ui` package.
 
-Services and CLIs that share Stores but never open a window can build with `-tags nodra_nomygo`. It leaves out the `*mygo.Window` helpers (`InvalidateTarget` stays) so MyGo is not linked, and a `CGO_ENABLED=0` Linux build is then a static executable. The tag applies to the whole build: `nativeui`, or any library that calls those helpers, does not compile with it, and `bridge` links MyGo again. See [`docs/support.md`](docs/support.md).
+The redraw helpers that take a `*mygo.Window` (`Invalidate`, `InvalidateSelector`, `InvalidateSelectorWith`, `InvalidateProjection` and `InvalidateProjectionWith`) are in `nativeui`, so the root package does not import MyGo. Services and CLIs that share Stores but never open a window import only the root package and `devtools`, do not link MyGo, and their `CGO_ENABLED=0` Linux build is a static executable; `bridge` and `nativeui` link MyGo. See [`docs/support.md`](docs/support.md).
 
 ## Web pages
 

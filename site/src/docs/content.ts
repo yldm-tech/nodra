@@ -445,27 +445,26 @@ return scope.Close(shutdownCtx)`,
 		id: 'mygo',
 		group: 'integ',
 		title: ['MyGo 集成', 'MyGo integration'],
-		lead: ['把 store 订阅连接到 Window.Invalidate。选择器版本只在投影变化时请求原生帧；MyGo 仍然负责渲染，不会自动追踪字段读取。', 'Connects a store subscription to Window.Invalidate. Selector variants request native frames only when the projection changes; MyGo still owns rendering and there is no automatic field-read tracking.'],
+		lead: ['nativeui 包把 store 订阅连接到 Window.Invalidate。选择器版本只在投影变化时请求原生帧；MyGo 仍然负责渲染，不会自动追踪字段读取。', 'The nativeui package connects a store subscription to Window.Invalidate. Selector variants request native frames only when the projection changes; MyGo still owns rendering and there is no automatic field-read tracking.'],
 		methods: [
-			['Invalidate', 'func Invalidate[T any](source Observable[T], window *mygo.Window) func()', '任何提交都请求重绘。', 'Any commit requests a redraw.'],
-			['InvalidateSelector', 'func InvalidateSelector[T, V any](source Observable[T], window *mygo.Window, selector func(T) V) func()', '选择器必须包含该窗口显示的所有业务状态。', 'The selector must include every business-state value the window displays.'],
-			['InvalidateSelectorWith', 'func InvalidateSelectorWith[T, V any](source Observable[T], window *mygo.Window, selector func(T) V, options SelectorOptions[V]) func()', '自定义相等性。', 'Custom equality.'],
-			['InvalidateProjection(With)', 'func InvalidateProjectionWith[T, V any](source Reader[T], window *mygo.Window, project func(T) V, options SelectorOptions[V]) func()', '只在自有投影变化时请求帧，不克隆整个来源；project 遵循 SubscribeProjectionWith 的所有权规则。', 'Requests a frame only when an owned projection changes, without cloning the entire source; project follows SubscribeProjectionWith’s ownership rules.'],
+			['nativeui.Invalidate', 'func Invalidate[T any](source nodra.Observable[T], window *mygo.Window) func()', '任何提交都请求重绘。', 'Any commit requests a redraw.'],
+			['nativeui.InvalidateSelector', 'func InvalidateSelector[T, V any](source nodra.Observable[T], window *mygo.Window, selector func(T) V) func()', '选择器必须包含该窗口显示的所有业务状态。', 'The selector must include every business-state value the window displays.'],
+			['nativeui.InvalidateSelectorWith', 'func InvalidateSelectorWith[T, V any](source nodra.Observable[T], window *mygo.Window, selector func(T) V, options nodra.SelectorOptions[V]) func()', '自定义相等性。', 'Custom equality.'],
+			['nativeui.InvalidateProjection(With)', 'func InvalidateProjectionWith[T, V any](source nodra.Reader[T], window *mygo.Window, project func(T) V, options nodra.SelectorOptions[V]) func()', '只在自有投影变化时请求帧，不克隆整个来源；project 遵循 SubscribeProjectionWith 的所有权规则。', 'Requests a frame only when an owned projection changes, without cloning the entire source; project follows SubscribeProjectionWith’s ownership rules.'],
 			['InvalidateTarget', 'func InvalidateTarget[T any](source Observable[T], target InvalidationTarget) func()', '最小接口，供自定义原生宿主与测试替身使用，无需导入 MyGo。', 'Minimal interface for custom native hosts and test fakes, without importing MyGo.'],
 		],
 		file: 'window.go',
 		code: `mygo.App.WhenReady(func() {
 	window := mygo.NewWindow(mygo.WindowOptions{Title: "Counter", Content: ui.View(view)})
 	// Redraws until the window closes; do not defer the returned stop here.
-	nodra.InvalidateSelector(store, window, func(s State) int {
+	nativeui.InvalidateSelector(store, window, func(s State) int {
 		return s.Count
 	})
 })`,
 		contract: [
 			['辅助函数会注册窗口关闭监听，并返回可重复调用的停止函数。隐藏窗口保留订阅；关闭某个窗口不会关闭 Store 或影响其他窗口。', 'Helpers register a window-close listener and return an idempotent stop. Hiding preserves subscriptions; closing one window neither closes the Store nor affects others.'],
 			['临时草稿和控件状态留在界面层自己管理，只用 Store.Update 提交真正编辑过的字段。', 'Keep transient drafts and widget state in the UI owner; commit only edited fields with Store.Update.'],
-			['不打开 MyGo 窗口的服务、命令行工具与测试可以用 -tags nodra_nomygo 构建：它去掉接收 *mygo.Window 的五个辅助函数（Invalidate、InvalidateSelector、InvalidateSelectorWith、InvalidateProjection、InvalidateProjectionWith），二进制不再链接 MyGo，也就没有 MyGo 在 init 中把主 goroutine 锁定到 OS 线程的行为，CGO_ENABLED=0 的 Linux 构建成为静态可执行文件。InvalidateTarget 仍然可用；不加该标签时构建与 API 不变。', 'Services, CLIs and tests that never open a MyGo window can build with -tags nodra_nomygo. It leaves out the five helpers that take a *mygo.Window (Invalidate, InvalidateSelector, InvalidateSelectorWith, InvalidateProjection and InvalidateProjectionWith), so MyGo is not linked: its init no longer locks the main goroutine to its OS thread, and a CGO_ENABLED=0 Linux build is a static executable. InvalidateTarget stays available; without the tag the build and API are unchanged.'],
-			['构建标签作用于整个程序，只有依赖图中没有任何包调用这五个函数时才能使用：nativeui 以及调用它们的第三方库在该标签下无法编译；bridge 仍可编译，但它自己导入 MyGo，程序因此重新链接 MyGo，CGO_ENABLED=0 的 Linux 构建也不再是静态的。', 'Build tags apply to the whole program, so the tag only works when nothing in the dependency graph calls those five helpers: nativeui, and any third-party library that calls them, does not compile with it; bridge compiles but imports MyGo itself, so the program links MyGo again and its CGO_ENABLED=0 Linux build is not static.'],
+			['接收 *mygo.Window 的五个辅助函数（Invalidate、InvalidateSelector、InvalidateSelectorWith、InvalidateProjection、InvalidateProjectionWith）在 nativeui 包中，根包不导入 MyGo。只使用根包与 devtools 的服务、命令行工具与测试不会链接 MyGo，也就没有 MyGo 在 init 中把主 goroutine 锁定到 OS 线程的行为，CGO_ENABLED=0 的 Linux 构建是静态可执行文件。InvalidateTarget 留在根包中；bridge 与 nativeui 自己导入 MyGo。', 'The five helpers that take a *mygo.Window (Invalidate, InvalidateSelector, InvalidateSelectorWith, InvalidateProjection and InvalidateProjectionWith) are in nativeui, so the root package does not import MyGo. Services, CLIs and tests that use only the root package and devtools do not link MyGo: its init does not lock the main goroutine to its OS thread, and a CGO_ENABLED=0 Linux build is a static executable. InvalidateTarget stays in the root package; bridge and nativeui import MyGo themselves.'],
 		],
 		concurrency: ['订阅和选择器运行在写入者 goroutine 中，Window.Invalidate 会安全地把帧请求投递到主线程。其他由界面自身产生的变化仍需 Window.Update。', 'Subscriptions and selectors run on writer goroutines; Window.Invalidate safely posts the frame request to the main thread. Other UI-owned changes still require Window.Update.'],
 	},
