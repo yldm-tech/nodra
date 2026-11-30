@@ -3,7 +3,7 @@
 	"Nodra is a concurrency-safe reactive state store for Go desktop applications. It brings Zustand-like ergonomics to MyGo apps while keeping state independent from the renderer and persistence backend.": "Nodra는 Go 데스크톱 애플리케이션을 위한 동시성 안전 반응형 상태 스토어입니다. MyGo 앱에 Zustand와 비슷한 사용성을 제공하면서도 상태를 렌더러와 영속화 백엔드로부터 독립적으로 유지합니다.",
 	"The supported import path is github.com/yldm-tech/nodra. The root package re-exports implementation types from internal/core, so applications need no knowledge of the repository layout.": "지원되는 import 경로는 github.com/yldm-tech/nodra입니다. 루트 패키지가 internal/core의 구현 타입을 다시 내보내므로, 애플리케이션은 저장소 구조를 알 필요가 없습니다.",
 	"Optional subpackages: github.com/yldm-tech/nodra/devtools is the inspector, bridge lets the web pages of a MyGo app follow a Store, and nativeui makes the Undo and Redo of native UI act on a History. The core imports none of them.": "선택적 하위 패키지: github.com/yldm-tech/nodra/devtools는 인스펙터이고, bridge는 MyGo 앱의 웹 페이지가 Store를 따라가게 하며, nativeui는 네이티브 UI의 실행 취소와 다시 실행이 History에 작용하게 합니다. 코어는 이 중 어느 것도 import하지 않습니다.",
-	"Requires Go 1.27.3 or newer; native integration targets MyGo v0.9.0.": "Go 1.27.3 이상이 필요하며, 네이티브 통합은 MyGo v0.9.0을 대상으로 합니다.",
+	"Requires Go 1.27.3 or newer; native integration targets MyGo v0.10.0.": "Go 1.27.3 이상이 필요하며, 네이티브 통합은 MyGo v0.10.0을 대상으로 합니다.",
 	"Install": "설치",
 	"Nodra is a single Go module. Once added, a Store works in any Go program — a MyGo window is not required.": "Nodra는 단일 Go 모듈입니다. 추가하고 나면 Store는 어떤 Go 프로그램에서든 동작하며, MyGo 창은 필요하지 않습니다.",
 	"Quick start": "빠른 시작",

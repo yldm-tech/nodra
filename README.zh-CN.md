@@ -71,7 +71,7 @@ mygo.App.WhenReady(func() {
 })
 ```
 
-MyGo 集成目标版本是 `v0.9.0`。临时控件状态应放在视图所有者中，共享 Store 只提交实际编辑的字段。最小的原生窗口示例见 [`examples/mygo`](examples/mygo/main.go)。
+MyGo 集成目标版本是 `v0.10.0`。临时控件状态应放在视图所有者中，共享 Store 只提交实际编辑的字段。最小的原生窗口示例见 [`examples/mygo`](examples/mygo/main.go)。
 
 ```go
 history := nodra.Track(store, 100)
@@ -182,4 +182,4 @@ golangci-lint run ./...
 go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 ```
 
-Nodra 是一个 Go 模块：`github.com/yldm-tech/nodra`。项目要求 Go `1.27.3` 或更新版本，原生集成使用 MyGo `v0.9.0`。
+Nodra 是一个 Go 模块：`github.com/yldm-tech/nodra`。项目要求 Go `1.27.3` 或更新版本，原生集成使用 MyGo `v0.10.0`。

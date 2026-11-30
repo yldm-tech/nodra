@@ -44,7 +44,7 @@ export const SECTIONS: DocSection[] = [
 		contract: [
 			['唯一受支持的导入路径是 github.com/yldm-tech/nodra；根包重新导出 internal/core 的实现类型，应用无需了解仓库布局。', 'The supported import path is github.com/yldm-tech/nodra. The root package re-exports implementation types from internal/core, so applications need no knowledge of the repository layout.'],
 			['可选的子包：github.com/yldm-tech/nodra/devtools 是检查器，bridge 让 MyGo 应用的网页跟随 Store，nativeui 让原生 UI 的撤销与重做作用于 History。核心包不依赖它们。', 'Optional subpackages: github.com/yldm-tech/nodra/devtools is the inspector, bridge lets the web pages of a MyGo app follow a Store, and nativeui makes the Undo and Redo of native UI act on a History. The core imports none of them.'],
-			['需要 Go 1.27.3 或更新版本；原生集成基于 MyGo v0.9.0。', 'Requires Go 1.27.3 or newer; native integration targets MyGo v0.9.0.'],
+			['需要 Go 1.27.3 或更新版本；原生集成基于 MyGo v0.10.0。', 'Requires Go 1.27.3 or newer; native integration targets MyGo v0.10.0.'],
 		],
 	},
 	{

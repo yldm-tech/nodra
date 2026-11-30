@@ -71,7 +71,7 @@ mygo.App.WhenReady(func() {
 })
 ```
 
-La integración usa MyGo `v0.9.0`. Mantén el estado temporal de los widgets en el propietario de la vista y escribe en el Store compartido solo el campo editado. Consulta [`examples/mygo`](examples/mygo/main.go) para una ventana nativa mínima.
+La integración usa MyGo `v0.10.0`. Mantén el estado temporal de los widgets en el propietario de la vista y escribe en el Store compartido solo el campo editado. Consulta [`examples/mygo`](examples/mygo/main.go) para una ventana nativa mínima.
 
 ```go
 history := nodra.Track(store, 100)
@@ -182,4 +182,4 @@ golangci-lint run ./...
 go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 ```
 
-Nodra es un único módulo Go: `github.com/yldm-tech/nodra`. El proyecto requiere Go `1.27.3` o posterior y usa MyGo `v0.9.0` para la integración nativa.
+Nodra es un único módulo Go: `github.com/yldm-tech/nodra`. El proyecto requiere Go `1.27.3` o posterior y usa MyGo `v0.10.0` para la integración nativa.
