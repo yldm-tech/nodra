@@ -71,7 +71,7 @@ mygo.App.WhenReady(func() {
 })
 ```
 
-MyGo 대상 버전은 `v0.9.0`입니다. 임시 위젯 상태는 뷰 소유자에 두고 공유 Store에는 수정된 필드만 반영하세요. 최소 네이티브 창 예제는 [`examples/mygo`](examples/mygo/main.go)에서 확인할 수 있습니다.
+MyGo 대상 버전은 `v0.10.0`입니다. 임시 위젯 상태는 뷰 소유자에 두고 공유 Store에는 수정된 필드만 반영하세요. 최소 네이티브 창 예제는 [`examples/mygo`](examples/mygo/main.go)에서 확인할 수 있습니다.
 
 ```go
 history := nodra.Track(store, 100)
@@ -182,4 +182,4 @@ golangci-lint run ./...
 go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 ```
 
-Nodra는 하나의 Go 모듈 `github.com/yldm-tech/nodra`입니다. Go `1.27.3` 이상이 필요하며 네이티브 통합에는 MyGo `v0.9.0`를 사용합니다.
+Nodra는 하나의 Go 모듈 `github.com/yldm-tech/nodra`입니다. Go `1.27.3` 이상이 필요하며 네이티브 통합에는 MyGo `v0.10.0`를 사용합니다.

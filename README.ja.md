@@ -71,7 +71,7 @@ mygo.App.WhenReady(func() {
 })
 ```
 
-MyGo の対象バージョンは `v0.9.0` です。一時的なウィジェット状態はビュー所有者に置き、共有 Store には編集したフィールドだけを書き戻します。最小のネイティブウィンドウの例は [`examples/mygo`](examples/mygo/main.go) を参照してください。
+MyGo の対象バージョンは `v0.10.0` です。一時的なウィジェット状態はビュー所有者に置き、共有 Store には編集したフィールドだけを書き戻します。最小のネイティブウィンドウの例は [`examples/mygo`](examples/mygo/main.go) を参照してください。
 
 ```go
 history := nodra.Track(store, 100)
@@ -182,4 +182,4 @@ golangci-lint run ./...
 go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 ```
 
-Nodra は 1 つの Go モジュール `github.com/yldm-tech/nodra` です。Go `1.27.3` 以上が必要で、ネイティブ連携には MyGo `v0.9.0` を使用します。
+Nodra は 1 つの Go モジュール `github.com/yldm-tech/nodra` です。Go `1.27.3` 以上が必要で、ネイティブ連携には MyGo `v0.10.0` を使用します。

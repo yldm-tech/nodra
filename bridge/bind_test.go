@@ -21,10 +21,9 @@ func TestBindGeneratesTheClientsCalls(t *testing.T) {
 	}
 	client := string(src)
 	for _, want := range []string{
-		`call("NodraBindTest.Get", name)`,
-		`call("NodraBindTest.Watch", name, after, frames)`,
-		`call("NodraBindTest.Dispatch", name, arg)`,
-		"watch(name: string, after: number, frames: Channel<Frame>): Promise<void>",
+		`get: bind<[string], Frame>("NodraBindTest.Get", (name: string) => [name])`,
+		`watch: bind<[string, number, Channel<Frame>], void>("NodraBindTest.Watch", (name: string, after: number, frames: Channel<Frame>) => [name, after, frames])`,
+		`dispatch: bind<[string, unknown], void>("NodraBindTest.Dispatch", (name: string, arg: unknown) => [name, arg])`,
 	} {
 		if !strings.Contains(client, want) {
 			t.Errorf("the generated client lacks %s:\n%s", want, client)
